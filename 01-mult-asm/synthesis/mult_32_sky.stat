@@ -1,0 +1,51 @@
+
+17. Printing statistics.
+
+=== mult_32 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      376        - wires
+      486        - wire bits
+       12        - public wires
+      122        - public wire bits
+        7        - ports
+       68        - port bits
+      449    4E+03 cells
+        3   22.522   sky130_fd_sc_hd__a211oi_1
+        2   15.014   sky130_fd_sc_hd__a21o_1
+       34  170.163   sky130_fd_sc_hd__a21oi_1
+        2   17.517   sky130_fd_sc_hd__a311oi_1
+        1    6.256   sky130_fd_sc_hd__a31oi_1
+       14   87.584   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+        7   26.275   sky130_fd_sc_hd__clkinv_1
+        3   75.072   sky130_fd_sc_hd__dfrtp_1
+        1   26.275   sky130_fd_sc_hd__dfstp_1
+       48  960.922   sky130_fd_sc_hd__dfxtp_1
+       32  960.922   sky130_fd_sc_hd__edfxtp_1
+        6   37.536   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        6   37.536   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        3   30.029   sky130_fd_sc_hd__maj3_1
+       16  160.154   sky130_fd_sc_hd__mux2i_1
+      117  439.171   sky130_fd_sc_hd__nand2_1
+        2   12.512   sky130_fd_sc_hd__nand2b_1
+        1    5.005   sky130_fd_sc_hd__nand3_1
+       48  180.173   sky130_fd_sc_hd__nor2_1
+        4   20.019   sky130_fd_sc_hd__nor3_1
+        3   18.768   sky130_fd_sc_hd__nor4_1
+        2   20.019   sky130_fd_sc_hd__o211a_1
+        3   22.522   sky130_fd_sc_hd__o21a_1
+       36  180.173   sky130_fd_sc_hd__o21ai_0
+        1    7.507   sky130_fd_sc_hd__o21bai_1
+        3   26.275   sky130_fd_sc_hd__o311ai_0
+        1    8.758   sky130_fd_sc_hd__o31a_1
+        3   22.522   sky130_fd_sc_hd__o31ai_1
+        1    7.507   sky130_fd_sc_hd__or4_1
+       32  280.269   sky130_fd_sc_hd__xnor2_1
+       10   87.584   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\mult_32': 3997.584000
+     of which used for sequential elements: 2023.190400 (50.61%)
+

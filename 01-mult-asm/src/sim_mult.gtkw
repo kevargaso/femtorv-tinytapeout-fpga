@@ -1,0 +1,56 @@
+[*]
+[*] GTKWave save file - simulacion RTL de mult_32
+[*] uso: gtkwave mult_32_TB.vcd sim_mult.gtkw
+[*]
+[timestart] 0
+[size] 1600 800
+[pos] -1 -1
+*-16.000000 250000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] mult_32_TB.
+[treeopen] mult_32_TB.uut.
+[sst_width] 260
+[signals_width] 230
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@c00200
+-Entradas
+@28
+mult_32_TB.uut.clk
+mult_32_TB.uut.rst
+mult_32_TB.uut.init
+@22
+mult_32_TB.uut.A[15:0]
+mult_32_TB.uut.B[15:0]
+@1401200
+-Entradas
+@c00200
+-Control (FSM)
+@22
+mult_32_TB.uut.control0.state[1:0]
+@820
+mult_32_TB.uut.control0.state_name[64:1]
+@28
+mult_32_TB.uut.w_reset
+mult_32_TB.uut.w_add
+mult_32_TB.uut.w_sh
+mult_32_TB.uut.w_lsb
+mult_32_TB.uut.w_z
+@1401200
+-Control (FSM)
+@c00200
+-Datapath
+@22
+mult_32_TB.uut.w_A[31:0]
+mult_32_TB.uut.w_B[15:0]
+@1401200
+-Datapath
+@c00200
+-Salidas
+@28
+mult_32_TB.uut.done
+@22
+mult_32_TB.uut.pp[31:0]
+@1401200
+-Salidas
+[pattern_trace] 1
+[pattern_trace] 0

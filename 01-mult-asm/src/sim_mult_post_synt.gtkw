@@ -1,0 +1,35 @@
+[*]
+[*] GTKWave save file - simulacion post-sintesis de mult_32
+[*] (solo puertos del modulo: valido para netlist ECP5 y sky130)
+[*] uso: gtkwave mult_32_TB.vcd sim_mult_post_synt.gtkw
+[*]
+[timestart] 0
+[size] 1600 600
+[pos] -1 -1
+*-16.000000 250000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] mult_32_TB.
+[sst_width] 260
+[signals_width] 230
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@c00200
+-Entradas
+@28
+mult_32_TB.uut.clk
+mult_32_TB.uut.rst
+mult_32_TB.uut.init
+@22
+mult_32_TB.uut.A[15:0]
+mult_32_TB.uut.B[15:0]
+@1401200
+-Entradas
+@c00200
+-Salidas
+@28
+mult_32_TB.uut.done
+@22
+mult_32_TB.uut.pp[31:0]
+@1401200
+-Salidas
+[pattern_trace] 1
+[pattern_trace] 0
