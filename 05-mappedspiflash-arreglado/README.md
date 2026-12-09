@@ -294,4 +294,4 @@ Para ver el defecto DEF-R1, cambia la línea 74 de `MappedSPIFlash.v` a `state <
 
 *Lectura del controlador fabricado: 32 pulsos de envío, 32 de recepción y un pulso 65 sobrante. Figura de Carlos Camargo, `Docs/femtorv_spi_65_pulses.png` del repositorio VLSI.*
 
-- Trabajo de esta carpeta (parámetro `FLASH_OFFSET`, arreglo de la línea 74, banco de prueba con detector y pruebas en la placa): Kevin Vargas. Fuente: repositorio VLSI (fork), rama `fpga`, commit `aecae7a`, tag `femto-spiflash-arreglada`.
+- Mi aporte en esta carpeta: el parámetro `FLASH_OFFSET`, el arreglo de la línea 74, el banco de prueba con detector y las pruebas en la placa. Fuente: repositorio VLSI (fork), rama `fpga`, commit `aecae7a`, tag `femto-spiflash-arreglada`.

@@ -1,8 +1,8 @@
 # FemtoRV: del chip de Tiny Tapeout a la FPGA
 
-Este repositorio reúne el trabajo de Kevin Vargas en el curso **Temas Avanzados en Técnicas Digitales** (Universidad Nacional de Colombia, 2026-2), dictado por el profesor Carlos Camargo.
+En este repositorio reúno mi trabajo en el curso **Temas Avanzados en Técnicas Digitales** (Universidad Nacional de Colombia, 2026-2), dictado por el profesor Carlos Camargo.
 
-El hilo del curso es el SoC (System on Chip) **FemtoRV**, un procesador RISC-V pequeño que el grupo fabricó en silicio con Tiny Tapeout (`tt_um_femto`). Primero se estudió su diseño y su flujo físico. Después se montó una placa con FPGA para correr el mismo circuito, reproducir los defectos del chip y corregirlos.
+El hilo del curso es el SoC (System on Chip) **FemtoRV**, un procesador RISC-V pequeño que fabricamos en silicio con Tiny Tapeout (`tt_um_femto`). Primero estudié su diseño y su flujo físico. Después puse a funcionar una placa con FPGA para correr el mismo circuito, reproducir los defectos del chip y corregirlos.
 
 ## Cronología
 
