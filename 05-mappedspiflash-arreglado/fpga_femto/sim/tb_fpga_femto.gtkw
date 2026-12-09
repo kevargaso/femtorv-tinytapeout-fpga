@@ -1,0 +1,46 @@
+[dumpfile] "tb_fpga_femto.vcd"
+[timestart] 0
+[size] 1900 1000
+[treeopen] tb_fpga_femto.
+@200
+-Reloj y reset
+@28
+tb_fpga_femto.clk
+tb_fpga_femto.pll_locked
+tb_fpga_femto.dut.tt0.femto0.resetn
+@200
+-CPU
+@22
+tb_fpga_femto.PC[31:0]
+@28
+tb_fpga_femto.rstrb
+tb_fpga_femto.fb
+@22
+tb_fpga_femto.mem_rdata[31:0]
+tb_fpga_femto.t1[31:0]
+tb_fpga_femto.t2[31:0]
+tb_fpga_femto.t4[31:0]
+tb_fpga_femto.t6[31:0]
+@200
+-Controlador flash (MappedSPIFlash)
+@24
+tb_fpga_femto.spi_state[2:0]
+@28
+tb_fpga_femto.flash_cs_n
+tb_fpga_femto.flash_clk
+tb_fpga_femto.flash_mosi
+tb_fpga_femto.flash_miso
+@200
+-Bus de escritura
+@22
+tb_fpga_femto.a[31:0]
+tb_fpga_femto.wd[31:0]
+@28
+tb_fpga_femto.wm[3:0]
+@200
+-UART
+@22
+tb_fpga_femto.uart_data_reg[7:0]
+tb_fpga_femto.uart_ctrl_reg[7:0]
+@28
+tb_fpga_femto.uart_tx

@@ -1,0 +1,485 @@
+<title>Primer pedido perdido</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: control strip on top, block view + narration side by side, timing diagram full width, code at the bottom. */
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --fg: #17202b;
+  --muted: #5a6573;
+  --line: #d5dbe3;
+  --cpu: #1f5fbf;        /* rising edge: CPU */
+  --ctl: #b45f06;        /* falling edge: flash controller */
+  --bug: #c0262d;
+  --ok: #1d7a46;
+  --trace: #17202b;
+  --hl: #fff3c4;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --panel: #1a2029; --fg: #e6eaf0; --muted: #9aa5b3; --line: #2e3744;
+  --cpu: #6ea3f5; --ctl: #f0a254; --bug: #f0646b; --ok: #4cc485; --trace: #e6eaf0; --hl: #3a3420; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --panel: #1a2029; --fg: #e6eaf0; --muted: #9aa5b3; --line: #2e3744;
+  --cpu: #6ea3f5; --ctl: #f0a254; --bug: #f0646b; --ok: #4cc485; --trace: #e6eaf0; --hl: #3a3420; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-size: 1.5rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; max-width: 70ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; }
+button { font: inherit; font-weight: 500; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--fg); cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible { outline: 2px solid var(--cpu); outline-offset: 2px; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button.bugmode[aria-pressed="true"] { background: var(--bug); color: #fff; }
+.seg button.okmode[aria-pressed="true"] { background: var(--ok); color: #fff; }
+.stepinfo { font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .top { grid-template-columns: 1fr; } .stepinfo { margin-left: 0; } }
+
+/* block view */
+#blocks { width: 100%; height: auto; display: block; }
+.box { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+.box.cpu { stroke: var(--cpu); }
+.box.ctl { stroke: var(--ctl); }
+.boxtitle { font: 600 15px var(--sans); fill: var(--fg); }
+.boxstate { font: 600 14px var(--mono); }
+.small { font: 12px var(--sans); fill: var(--muted); }
+.wire { stroke: var(--line); stroke-width: 3; fill: none; }
+.wire.on { stroke: currentColor; stroke-dasharray: 8 6; animation: flow .6s linear infinite; }
+.wlabel { font: 600 13px var(--mono); }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.edgebadge { font: 600 13px var(--sans); }
+.miss { fill: var(--bug); font: 700 13px var(--sans); }
+
+/* narration */
+.who { display: inline-block; font: 600 12px var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; color: #fff; }
+.who.cpu { background: var(--cpu); }
+.who.ctl { background: var(--ctl); }
+.who.time { background: var(--muted); }
+#narr p { margin: 8px 0 0; }
+#narr .t { font-family: var(--mono); color: var(--muted); margin-left: 8px; font-variant-numeric: tabular-nums; }
+.result { margin-top: 12px; padding: 10px 12px; border-radius: 6px; border: 1px solid; font-weight: 500; }
+.result.bad { border-color: var(--bug); color: var(--bug); }
+.result.good { border-color: var(--ok); color: var(--ok); }
+
+/* timing diagram */
+.diag { overflow-x: auto; }
+#timing { display: block; min-width: 760px; width: 100%; height: auto; }
+.lbl { font: 500 13px var(--mono); fill: var(--fg); }
+.trace { stroke: var(--trace); stroke-width: 2; fill: none; }
+.bus { stroke: var(--trace); stroke-width: 1.5; fill: var(--panel); }
+.busbad { stroke: var(--bug); stroke-width: 2; fill: none; }
+.bustxt { font: 500 12px var(--mono); fill: var(--fg); }
+.edge-cpu { stroke: var(--cpu); stroke-width: 1; stroke-dasharray: 3 4; }
+.edge-ctl { stroke: var(--ctl); stroke-width: 1; stroke-dasharray: 3 4; }
+.etag-cpu { font: 600 11px var(--sans); fill: var(--cpu); }
+.etag-ctl { font: 600 11px var(--sans); fill: var(--ctl); }
+.cursor { fill: var(--hl); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 13px; margin-top: 6px; }
+.legend b.c { color: var(--cpu); } .legend b.k { color: var(--ctl); }
+
+/* code */
+.codegrid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+@media (max-width: 760px) { .codegrid { grid-template-columns: 1fr; } }
+.file { font: 600 13px var(--mono); margin-bottom: 6px; }
+pre { margin: 0; font: 13px/1.55 var(--mono); overflow-x: auto; }
+pre span { display: block; padding: 0 6px; border-left: 3px solid transparent; }
+pre span.on { background: var(--hl); border-left-color: var(--bug); }
+pre span.on.okl { border-left-color: var(--ok); }
+.fixmark { color: var(--ok); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .wire.on { animation: none; } }
+</style>
+
+<div class="wrap">
+  <div>
+    <h1>¿Por qué se pierde la primera instrucción?</h1>
+    <p class="sub">El CPU actúa en el flanco de subida del reloj. El controlador de la flash (MappedSPIFlash.v) actúa en el flanco de bajada. Avanza flanco por flanco y mira quién hace qué.</p>
+  </div>
+
+  <div class="panel controls">
+    <div class="seg" role="group" aria-label="Versión del controlador">
+      <button id="mBug" class="bugmode" aria-pressed="true">Controlador original (START)</button>
+      <button id="mOk" class="okmode" aria-pressed="false">Con el arreglo (WAIT_STRB)</button>
+    </div>
+    <button id="bPrev">◀ Anterior</button>
+    <button id="bNext">Siguiente flanco ▶</button>
+    <button id="bPlay">Reproducir</button>
+    <button id="bReset">Volver al inicio</button>
+    <span class="stepinfo" id="stepinfo"></span>
+  </div>
+
+  <div class="top">
+    <div class="panel">
+      <svg id="blocks" viewBox="0 0 520 250" aria-label="CPU y controlador de la flash"></svg>
+    </div>
+    <div class="panel" id="narr" aria-live="polite"></div>
+  </div>
+
+  <div class="panel">
+    <div class="diag"><svg id="timing" viewBox="0 0 980 420" aria-label="Diagrama de tiempos"></svg></div>
+    <div class="legend">
+      <span><b class="c">CPU ↑</b> flanco de subida: le toca al CPU</span>
+      <span><b class="k">Ctrl ↓</b> flanco de bajada: le toca al controlador</span>
+      <span>Tiempos tomados de la simulación (tb_fpga_femto.vcd)</span>
+    </div>
+  </div>
+
+  <div class="panel codegrid">
+    <div>
+      <div class="file">MappedSPIFlash.v:</div>
+      <pre id="codeCtl"></pre>
+    </div>
+    <div>
+      <div class="file">femtorv32_quark.v:</div>
+      <pre id="codeCpu"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---------- data: one entry per clock edge, values AFTER that edge ----------
+  // edge s: even = rising (CPU), odd = falling (controller). Times from the simulation.
+  const T = ["1,000 µs", "1,022 µs", "1,044 µs", "1,067 µs", "1,089 µs", "1,111 µs", "1,133 µs", "1,155 µs", "1,178 µs"];
+  const MODES = {
+    bug: {
+      resetn: [0,1,1,1,1,1,1,1,1],
+      rstrb:  [0,0,1,1,0,0,1,1,0],
+      rbusy:  [0,0,0,0,0,0,0,1,1],
+      ctl:    ["reset","START","START","WAIT_STRB","WAIT_STRB","WAIT_STRB","WAIT_STRB","SEND","SEND"],
+      cpu:    ["reset","reset","FETCH","FETCH","EXECUTE","EXECUTE","LOAD","LOAD","FETCH"],
+      pc:     ["0","0","0","0","0","0","0","0","4"],
+      rdata:  ["00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],
+      badPC: 8, badRdata: 4, missAt: 3,
+    },
+    ok: {
+      resetn: [0,1,1,1,1,1,1,1,1],
+      rstrb:  [0,0,1,1,0,0,0,0,0],
+      rbusy:  [0,0,0,1,1,1,1,1,1],
+      ctl:    ["reset","WAIT_STRB","WAIT_STRB","SEND","SEND","SEND","SEND","SEND","SEND"],
+      cpu:    ["reset","reset","FETCH","FETCH","ESPERA","ESPERA","ESPERA","ESPERA","ESPERA"],
+      pc:     ["0","0","0","0","0","0","0","0","0"],
+      rdata:  ["00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],
+      badPC: -1, badRdata: -1, missAt: -1,
+    }
+  };
+  const N_EDGES = 9;          // edges drawn in the diagram (0..8)
+  const LAST = 10;            // steps 9 and 10 jump ahead in time
+
+  const NARR = {
+    bug: [
+      ["cpu", "Se suelta el reset: pll_locked sube a 1.", "Es un flanco de subida. Le toca al CPU, pero todavía está en reset."],
+      ["ctl", "Flanco de bajada: le toca al controlador.", "Todavía ve el reset. Por eso se pone en START."],
+      ["cpu", "Flanco de subida: el CPU pide la instrucción de la dirección 0.", "Sube rstrb. Ese pedido dura un solo ciclo."],
+      ["ctl", "Flanco de bajada: el controlador está en START.", "En START no mira rstrb. Solo pasa a WAIT_STRB.", "El pedido se pierde. rbusy sigue en 0."],
+      ["cpu", "Flanco de subida: el CPU mira rbusy.", "rbusy = 0. Para el CPU eso significa: la instrucción ya llegó.", "Toma lo que hay en mem_rdata: 00000000."],
+      ["ctl", "Flanco de bajada: el controlador ya está en WAIT_STRB.", "rstrb está en 0. No tiene nada que hacer."],
+      ["cpu", "Flanco de subida: el CPU ejecuta 00000000.", "En RISC-V eso es lb x0,0(x0): leer un byte de la dirección 0 y botarlo.", "Por eso vuelve a subir rstrb."],
+      ["ctl", "Flanco de bajada: ahora el controlador sí ve el pedido.", "Sube rbusy y lee la dirección 0. Pero como dato, no como instrucción."],
+      ["cpu", "Flanco de subida: el PC pasa a 4.", "La instrucción de la dirección 0, lui t1,0x400, nunca se ejecutó."],
+      ["time", "9,7 µs: llega addi t1,t1,8.", "t1 nunca se cargó. En la placa los registros arrancan en 0.", "t1 queda en 0 + 8 = 8. Debía quedar en 0x400008."],
+      ["time", "79 µs: el CPU hace sw t4,0(t1) con t4 = 'H'.", "La H va a la dirección 8, que es la flash. No llega a la UART.", "La UART transmite su registro de datos, que sigue en 0x00."],
+    ],
+    ok: [
+      ["cpu", "Se suelta el reset: pll_locked sube a 1.", "Es un flanco de subida. Le toca al CPU, pero todavía está en reset."],
+      ["ctl", "Flanco de bajada: le toca al controlador.", "Todavía ve el reset. Con el arreglo se pone en WAIT_STRB.", "Queda listo para recibir pedidos."],
+      ["cpu", "Flanco de subida: el CPU pide la instrucción de la dirección 0.", "Sube rstrb. Ese pedido dura un solo ciclo."],
+      ["ctl", "Flanco de bajada: el controlador está en WAIT_STRB.", "Ve rstrb = 1. Sube rbusy y empieza a leer la flash (SEND)."],
+      ["cpu", "Flanco de subida: el CPU mira rbusy.", "rbusy = 1. Espera."],
+      ["ctl", "Flanco de bajada: el controlador manda el comando 0x03 por SPI."],
+      ["cpu", "Flanco de subida: el CPU sigue esperando. rbusy = 1."],
+      ["ctl", "Flanco de bajada: la lectura sigue.", "Son 64 pulsos de SCK, unos 190 ciclos de reloj."],
+      ["cpu", "Flanco de subida: el CPU sigue esperando.", "El PC sigue en 0."],
+      ["time", "9,64 µs: rbusy baja. mem_rdata = 00400337.", "Es lui t1,0x400. El CPU la ejecuta: t1 = 0x400000.", "Después addi t1,t1,8 deja t1 = 0x400008."],
+      ["time", "79 µs: el CPU hace sw t4,0(t1) con t4 = 'H'.", "La H llega a 0x400008, el registro de datos de la UART.", "picocom muestra Hello World from femto UN."],
+    ]
+  };
+
+  // ---------- code listings with highlight keys ----------
+  const CTL_LINES = [
+    ["if (!reset) begin", "r"],
+    ["  state <= START;", "rs"],
+    ["  rbusy <= 1'b0;", "r"],
+    ["end else case (state)", ""],
+    ["  START: begin", "st"],
+    ["    rbusy <= 1'b0;", "st"],
+    ["    state <= WAIT_STRB;", "st"],
+    ["  end", ""],
+    ["  WAIT_STRB: begin", "w"],
+    ["    if (rstrb) begin", "w"],
+    ["      rbusy <= 1'b1;", "w"],
+    ["      state <= SEND;", "w"],
+    ["    end", ""],
+    ["  end", ""],
+  ];
+  const CPU_LINES = [
+    ["FETCH_INSTR: begin", "f"],
+    ["  state <= WAIT_INSTR;   // rstrb sube aquí", "f"],
+    ["end", ""],
+    ["WAIT_INSTR: begin", "wi"],
+    ["  if (!mem_rbusy) begin", "take"],
+    ["    instr <= mem_rdata;", "take"],
+    ["    state <= EXECUTE;", "take"],
+    ["  end else", "wait"],
+    ["    state <= WAIT_INSTR;", "wait"],
+    ["end", ""],
+  ];
+  const HL = {
+    bug: [[], ["r","rs"], ["f"], ["st"], ["take"], ["w"], [], ["w"], [], [], []],
+    ok:  [[], ["r","rs"], ["f"], ["w"], ["wait"], [], ["wait"], [], ["wait"], ["take"], []],
+  };
+
+  // ---------- state ----------
+  let mode = "bug", step = 0, timer = null;
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // ---------- block view ----------
+  function drawBlocks() {
+    const svg = $("blocks"); svg.innerHTML = "";
+    const D = MODES[mode];
+    const s = Math.min(step, N_EDGES - 1);
+    const rising = step <= 8 ? step % 2 === 0 : null;
+
+    // who acts badge
+    if (step <= 8) {
+      svg.appendChild(el("text", { x: 260, y: 22, "text-anchor": "middle", class: "edgebadge",
+        fill: rising ? "var(--cpu)" : "var(--ctl)" }, rising ? "Flanco de subida ↑  ·  actúa el CPU" : "Flanco de bajada ↓  ·  actúa el controlador"));
+    } else {
+      svg.appendChild(el("text", { x: 260, y: 22, "text-anchor": "middle", class: "edgebadge", fill: "var(--muted)" },
+        step === 9 ? (mode === "bug" ? "Salto en el tiempo: 9,7 µs" : "Salto en el tiempo: 9,64 µs") : "Salto en el tiempo: 79 µs"));
+    }
+
+    // boxes
+    const cpuActive = rising === true, ctlActive = rising === false;
+    svg.appendChild(el("rect", { x: 20, y: 50, width: 170, height: 150, rx: 10, class: "box cpu",
+      "stroke-width": cpuActive ? 4 : 2 }));
+    svg.appendChild(el("rect", { x: 330, y: 50, width: 170, height: 150, rx: 10, class: "box ctl",
+      "stroke-width": ctlActive ? 4 : 2 }));
+    svg.appendChild(el("text", { x: 105, y: 76, "text-anchor": "middle", class: "boxtitle" }, "CPU"));
+    svg.appendChild(el("text", { x: 415, y: 76, "text-anchor": "middle", class: "boxtitle" }, "Controlador flash"));
+
+    let cpuState, ctlState, pc, t1;
+    if (step <= 8) { cpuState = D.cpu[s]; ctlState = D.ctl[s]; pc = D.pc[s]; t1 = "?"; }
+    else if (mode === "bug") { cpuState = step === 9 ? "EXECUTE" : "STORE"; ctlState = "WAIT_STRB"; pc = step === 9 ? "4" : "20"; t1 = "8"; }
+    else { cpuState = step === 9 ? "EXECUTE" : "STORE"; ctlState = "WAIT_STRB"; pc = step === 9 ? "4" : "20"; t1 = step === 9 ? "400008" : "400008"; }
+
+    const ctlColor = (mode === "bug" && step === 3) ? "var(--bug)" : "var(--ctl)";
+    svg.appendChild(el("text", { x: 105, y: 108, "text-anchor": "middle", class: "boxstate", fill: "var(--cpu)" }, cpuState));
+    svg.appendChild(el("text", { x: 415, y: 108, "text-anchor": "middle", class: "boxstate", fill: ctlColor }, ctlState));
+    svg.appendChild(el("text", { x: 105, y: 140, "text-anchor": "middle", class: "small" }, "PC = " + pc));
+    svg.appendChild(el("text", { x: 105, y: 160, "text-anchor": "middle", class: "small",
+      fill: (t1 === "8") ? "var(--bug)" : "var(--muted)" }, "t1 = " + (t1 === "?" ? "sin cargar" : "0x" + t1)));
+    svg.appendChild(el("text", { x: 415, y: 140, "text-anchor": "middle", class: "small" }, "estado"));
+
+    // wires: rstrb (CPU -> ctl), rbusy (ctl -> CPU)
+    const rs = step <= 8 ? D.rstrb[s] : 0;
+    const rb = step <= 8 ? D.rbusy[s] : 0;
+    const g1 = el("g", { style: "color: var(--cpu)" });
+    g1.appendChild(el("path", { d: "M190 112 L330 112", class: "wire" + (rs ? " on" : "") }));
+    g1.appendChild(el("path", { d: "M322 106 L330 112 L322 118", class: "wire" + (rs ? " on" : "") }));
+    g1.appendChild(el("text", { x: 260, y: 104, "text-anchor": "middle", class: "wlabel", fill: rs ? "var(--cpu)" : "var(--muted)" }, "rstrb = " + rs));
+    svg.appendChild(g1);
+    const g2 = el("g", { style: "color: var(--ctl)" });
+    g2.appendChild(el("path", { d: "M330 160 L190 160", class: "wire" + (rb ? " on" : "") }));
+    g2.appendChild(el("path", { d: "M198 154 L190 160 L198 166", class: "wire" + (rb ? " on" : "") }));
+    g2.appendChild(el("text", { x: 260, y: 152, "text-anchor": "middle", class: "wlabel", fill: rb ? "var(--ctl)" : "var(--muted)" }, "rbusy = " + rb));
+    svg.appendChild(g2);
+
+    // miss marker
+    if (mode === "bug" && step === 3) {
+      svg.appendChild(el("text", { x: 415, y: 186, "text-anchor": "middle", class: "miss" }, "✕ no mira rstrb"));
+    }
+    if (mode === "bug" && step === 4) {
+      svg.appendChild(el("text", { x: 105, y: 186, "text-anchor": "middle", class: "miss" }, "toma 00000000"));
+    }
+    if (mode === "ok" && step === 3) {
+      svg.appendChild(el("text", { x: 415, y: 186, "text-anchor": "middle", class: "small", fill: "var(--ok)" }, "✓ ve rstrb, sube rbusy"));
+    }
+    svg.appendChild(el("text", { x: 260, y: 232, "text-anchor": "middle", class: "small" },
+      "mem_rdata = " + (step === 9 && mode === "ok" ? "00400337 (lui t1,0x400)" : "00000000")));
+  }
+
+  // ---------- narration ----------
+  function drawNarr() {
+    const box = $("narr"); box.innerHTML = "";
+    const n = NARR[mode][step];
+    const who = n[0];
+    const tag = document.createElement("span");
+    tag.className = "who " + who;
+    tag.textContent = who === "cpu" ? "CPU" : who === "ctl" ? "Controlador" : "Más adelante";
+    box.appendChild(tag);
+    if (step <= 8) { const t = document.createElement("span"); t.className = "t"; t.textContent = T[step]; box.appendChild(t); }
+    for (let i = 1; i < n.length; i++) { const p = document.createElement("p"); p.textContent = n[i]; box.appendChild(p); }
+    if (step === LAST) {
+      const r = document.createElement("div");
+      r.className = "result " + (mode === "bug" ? "bad" : "good");
+      r.textContent = mode === "bug"
+        ? "Resultado: picocom no muestra nada. Llegan bytes 0x00."
+        : "Resultado: picocom muestra Hello World from femto UN.";
+      box.appendChild(r);
+    }
+    $("stepinfo").textContent = "paso " + step + " / " + LAST;
+  }
+
+  // ---------- timing diagram ----------
+  function drawTiming() {
+    const svg = $("timing"); svg.innerHTML = "";
+    const D = MODES[mode];
+    const X0 = 170, W = 88;
+    const x = (s) => X0 + s * W;
+    const xEnd = x(N_EDGES - 1) + W;
+    const shown = Math.min(step, N_EDGES - 1);
+    const rows = [
+      { name: "clk", y: 60, kind: "clk" },
+      { name: "resetn", y: 105, kind: "bit", key: "resetn" },
+      { name: "rstrb (CPU)", y: 150, kind: "bit", key: "rstrb" },
+      { name: "rbusy (ctrl)", y: 195, kind: "bit", key: "rbusy" },
+      { name: "estado ctrl", y: 245, kind: "bus", key: "ctl" },
+      { name: "estado CPU", y: 290, kind: "bus", key: "cpu" },
+      { name: "PC", y: 335, kind: "bus", key: "pc" },
+      { name: "mem_rdata", y: 380, kind: "bus", key: "rdata" },
+    ];
+    const H = 26;
+
+    // cursor column
+    if (step <= 8) svg.appendChild(el("rect", { x: x(step) - 6, y: 30, width: 12, height: 375, class: "cursor", rx: 3 }));
+
+    // edge guides
+    for (let s = 0; s < N_EDGES; s++) {
+      const pos = s % 2 === 0;
+      svg.appendChild(el("line", { x1: x(s), y1: 34, x2: x(s), y2: 400, class: pos ? "edge-cpu" : "edge-ctl" }));
+      svg.appendChild(el("text", { x: x(s), y: 24, "text-anchor": "middle", class: pos ? "etag-cpu" : "etag-ctl" }, pos ? "CPU ↑" : "Ctrl ↓"));
+    }
+
+    rows.forEach((r) => {
+      svg.appendChild(el("text", { x: 12, y: r.y + 4, class: "lbl" }, r.name));
+      const top = r.y - H / 2, bot = r.y + H / 2;
+      const upto = x(shown) + W;   // draw until the end of the current interval
+      if (r.kind === "clk") {
+        let d = "";
+        // clk: high after rising edges (even s), low after falling (odd s); before edge 0 it is low
+        d = `M${X0 - 40} ${bot} L${x(0)} ${bot}`;
+        for (let s = 0; s <= shown; s++) {
+          const v = s % 2 === 0 ? top : bot;
+          const prev = s % 2 === 0 ? bot : top;
+          d += ` L${x(s)} ${prev} L${x(s)} ${v} L${Math.min(x(s) + W, upto)} ${v}`;
+        }
+        svg.appendChild(el("path", { d, class: "trace" }));
+      } else if (r.kind === "bit") {
+        const vals = D[r.key];
+        const yv = (v) => (v ? top : bot);
+        let d = `M${X0 - 40} ${yv(r.key === "resetn" ? 0 : 0)} L${x(0)} ${yv(0)}`;
+        let prev = 0;
+        for (let s = 0; s <= shown; s++) {
+          const v = vals[s];
+          d += ` L${x(s)} ${yv(prev)} L${x(s)} ${yv(v)} L${x(s) + W} ${yv(v)}`;
+          prev = v;
+        }
+        const path = el("path", { d, class: "trace" });
+        if (r.key === "rbusy" && mode === "bug") path.setAttribute("stroke", "var(--bug)");
+        if (r.key === "rbusy" && mode === "ok") path.setAttribute("stroke", "var(--ok)");
+        svg.appendChild(path);
+      } else {
+        const vals = D[r.key];
+        let s0 = 0;
+        for (let s = 1; s <= shown + 1; s++) {
+          if (s === shown + 1 || vals[s] !== vals[s0]) {
+            const xa = s0 === 0 ? X0 - 40 : x(s0), xb = x(s - 1) + W;
+            const pad = 6;
+            svg.appendChild(el("path", { d: `M${xa} ${r.y} L${xa + pad} ${top} L${xb - pad} ${top} L${xb} ${r.y} L${xb - pad} ${bot} L${xa + pad} ${bot} Z`, class: "bus" }));
+            const bad = (r.key === "pc" && D.badPC >= 0 && s0 >= D.badPC) || (r.key === "rdata" && D.badRdata >= 0 && step >= D.badRdata && r.key === "rdata");
+            if (bad) svg.appendChild(el("path", { d: `M${xa} ${r.y} L${xa + pad} ${top} L${xb - pad} ${top} L${xb} ${r.y} L${xb - pad} ${bot} L${xa + pad} ${bot} Z`, class: "busbad" }));
+            svg.appendChild(el("text", { x: (xa + xb) / 2, y: r.y + 4, "text-anchor": "middle", class: "bustxt" }, vals[s0]));
+            s0 = s;
+          }
+        }
+      }
+    });
+
+    // annotations
+    if (mode === "bug" && step >= 3) {
+      svg.appendChild(el("text", { x: x(3) + 6, y: 222, class: "etag-ctl", fill: "var(--bug)" }, "rstrb llega en START: nadie lo ve"));
+    }
+    if (mode === "bug" && step >= 4) {
+      svg.appendChild(el("text", { x: x(4) + 6, y: 405, class: "etag-cpu", fill: "var(--bug)" }, "el CPU toma 00000000 como instrucción"));
+    }
+    if (mode === "ok" && step >= 3) {
+      svg.appendChild(el("text", { x: x(3) + 6, y: 222, class: "etag-ctl", fill: "var(--ok)" }, "rbusy sube a tiempo"));
+    }
+    if (step > 8) {
+      svg.appendChild(el("text", { x: xEnd - 4, y: 418, "text-anchor": "end", class: "etag-cpu", fill: "var(--muted)" }, "… la simulación sigue después de 1,2 µs"));
+    }
+  }
+
+  // ---------- code ----------
+  function drawCode() {
+    const on = new Set(HL[mode][step]);
+    const okl = mode === "ok";
+    const ctl = $("codeCtl"); ctl.innerHTML = "";
+    CTL_LINES.forEach(([txt, key]) => {
+      const sp = document.createElement("span");
+      if (key === "rs") {
+        sp.textContent = okl ? "  state <= WAIT_STRB;   // arreglo (línea 74)" : "  state <= START;       // original (línea 74)";
+        if (okl) sp.classList.add("fixmark");
+      } else sp.textContent = txt;
+      const keys = key ? [key] : [];
+      if (key === "rs") keys.push("r");
+      if (keys.some((k) => on.has(k))) { sp.classList.add("on"); if (okl) sp.classList.add("okl"); }
+      ctl.appendChild(sp);
+    });
+    const cpu = $("codeCpu"); cpu.innerHTML = "";
+    CPU_LINES.forEach(([txt, key]) => {
+      const sp = document.createElement("span");
+      sp.textContent = txt;
+      if (key && on.has(key)) { sp.classList.add("on"); if (okl) sp.classList.add("okl"); }
+      cpu.appendChild(sp);
+    });
+  }
+
+  function render() { drawBlocks(); drawNarr(); drawTiming(); drawCode();
+    $("bPrev").disabled = step === 0; $("bNext").disabled = step === LAST; }
+
+  function setMode(m) {
+    mode = m;
+    $("mBug").setAttribute("aria-pressed", m === "bug");
+    $("mOk").setAttribute("aria-pressed", m === "ok");
+    render();
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; $("bPlay").textContent = "Reproducir"; } }
+  $("mBug").onclick = () => setMode("bug");
+  $("mOk").onclick = () => setMode("ok");
+  $("bNext").onclick = () => { stop(); if (step < LAST) { step++; render(); } };
+  $("bPrev").onclick = () => { stop(); if (step > 0) { step--; render(); } };
+  $("bReset").onclick = () => { stop(); step = 0; render(); };
+  $("bPlay").onclick = () => {
+    if (timer) { stop(); return; }
+    if (step === LAST) step = 0;
+    $("bPlay").textContent = "Pausa";
+    render();
+    timer = setInterval(() => { if (step >= LAST) { stop(); return; } step++; render(); }, 2200);
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") $("bNext").click();
+    if (e.key === "ArrowLeft") $("bPrev").click();
+  });
+  step = 4; // open on the moment the CPU takes the wrong instruction
+  render();
+})();
+</script>

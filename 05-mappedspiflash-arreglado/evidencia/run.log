@@ -1,0 +1,106 @@
+VCD info: dumpfile tb_fpga_femto.vcd opened for output.
+             1044000 cyc1 resetn=1 rstrb=0 rbusy=0 state=1 CS_N=1 instr_rdata=00000000 t1=xxxxxxxx
+             1089000 cyc2 resetn=1 rstrb=1 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1133000 cyc3 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1178000 cyc4 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1222000 cyc5 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1267000 cyc6 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1311000 cyc7 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1356000 cyc8 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1400000 cyc9 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1444000 cyc10 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1489000 cyc11 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1533000 cyc12 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1578000 cyc13 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             1622000 cyc14 resetn=1 rstrb=0 rbusy=1 state=2 CS_N=0 instr_rdata=00000000 t1=xxxxxxxx
+             9667000 FETCH addr=00000000 rdata_al_bajar_rbusy=00400337
+            18333000 FETCH addr=00000004 rdata_al_bajar_rbusy=00830313
+            27000000 FETCH addr=00000008 rdata_al_bajar_rbusy=004003b7
+            35666000 FETCH addr=0000000c rdata_al_bajar_rbusy=01038393
+            44333000 FETCH addr=00000010 rdata_al_bajar_rbusy=04800e93
+            52999000 FETCH addr=00000014 rdata_al_bajar_rbusy=0003af03
+            61710000 FETCH addr=00000018 rdata_al_bajar_rbusy=200f7f13
+            70377000 FETCH addr=0000001c rdata_al_bajar_rbusy=fe0f1ce3
+            79044000 FETCH addr=00000020 rdata_al_bajar_rbusy=01d32023
+            79133000 STORE addr=00400008 data=00000048 mask=1111
+            87755000 FETCH addr=00000024 rdata_al_bajar_rbusy=00800f93
+            96421000 FETCH addr=00000028 rdata_al_bajar_rbusy=01f3a023
+            96510000 STORE addr=00400010 data=00000008 mask=1111
+           105132000 FETCH addr=0000002c rdata_al_bajar_rbusy=00000f93
+           113799000 FETCH addr=00000030 rdata_al_bajar_rbusy=01f3a023
+           113888000 STORE addr=00400010 data=00000000 mask=1111
+           122510000 FETCH addr=00000034 rdata_al_bajar_rbusy=06500e93
+           131176000 FETCH addr=00000038 rdata_al_bajar_rbusy=0003af03
+           139887000 FETCH addr=0000003c rdata_al_bajar_rbusy=200f7f13
+           148554000 FETCH addr=00000040 rdata_al_bajar_rbusy=fe0f1ce3
+           157221000 FETCH addr=00000038 rdata_al_bajar_rbusy=0003af03
+           165932000 FETCH addr=0000003c rdata_al_bajar_rbusy=200f7f13
+           174598000 FETCH addr=00000040 rdata_al_bajar_rbusy=fe0f1ce3
+           183265000 FETCH addr=00000038 rdata_al_bajar_rbusy=0003af03
+           184776000 ns  UART 0x48 'H'
+           191976000 FETCH addr=0000003c rdata_al_bajar_rbusy=200f7f13
+           200642000 FETCH addr=00000040 rdata_al_bajar_rbusy=fe0f1ce3
+           209309000 FETCH addr=00000038 rdata_al_bajar_rbusy=0003af03
+           218020000 FETCH addr=0000003c rdata_al_bajar_rbusy=200f7f13
+           226687000 FETCH addr=00000040 rdata_al_bajar_rbusy=fe0f1ce3
+           235353000 FETCH addr=00000044 rdata_al_bajar_rbusy=01d32023
+           235442000 STORE addr=00400008 data=00000065 mask=1111
+           244064000 FETCH addr=00000048 rdata_al_bajar_rbusy=00800f93
+           252731000 FETCH addr=0000004c rdata_al_bajar_rbusy=01f3a023
+           252820000 STORE addr=00400010 data=00000008 mask=1111
+           261442000 FETCH addr=00000050 rdata_al_bajar_rbusy=00000f93
+           270197000 STORE addr=00400010 data=00000000 mask=1111
+           340774000 ns  UART 0x65 'e'
+           391752000 STORE addr=00400008 data=0000006c mask=1111
+           409129000 STORE addr=00400010 data=00000008 mask=1111
+           426507000 STORE addr=00400010 data=00000000 mask=1111
+           497351000 ns  UART 0x6c 'l'
+           548061000 STORE addr=00400008 data=0000006c mask=1111
+           565439000 STORE addr=00400010 data=00000008 mask=1111
+           582816000 STORE addr=00400010 data=00000000 mask=1111
+           653349000 ns  UART 0x6c 'l'
+           704371000 STORE addr=00400008 data=0000006f mask=1111
+           721748000 STORE addr=00400010 data=00000008 mask=1111
+           739126000 STORE addr=00400010 data=00000000 mask=1111
+           809925000 ns  UART 0x6f 'o'
+           860680000 STORE addr=00400008 data=00000020 mask=1111
+           878058000 STORE addr=00400010 data=00000008 mask=1111
+           895435000 STORE addr=00400010 data=00000000 mask=1111
+           967079000 ns  UART 0x20 ' '
+          1016990000 STORE addr=00400008 data=00000057 mask=1111
+          1034367000 STORE addr=00400010 data=00000008 mask=1111
+          1051745000 STORE addr=00400010 data=00000000 mask=1111
+          1122500000 ns  UART 0x57 'W'
+          1173299000 STORE addr=00400008 data=0000006f mask=1111
+          1190677000 STORE addr=00400010 data=00000008 mask=1111
+          1208055000 STORE addr=00400010 data=00000000 mask=1111
+          1279076000 ns  UART 0x6f 'o'
+          1329609000 STORE addr=00400008 data=00000072 mask=1111
+          1346987000 STORE addr=00400010 data=00000008 mask=1111
+          1364364000 STORE addr=00400010 data=00000000 mask=1111
+          1435075000 ns  UART 0x72 'r'
+          1485918000 STORE addr=00400008 data=0000006c mask=1111
+          1503296000 STORE addr=00400010 data=00000008 mask=1111
+          1520674000 STORE addr=00400010 data=00000000 mask=1111
+          1591651000 ns  UART 0x6c 'l'
+          1642228000 STORE addr=00400008 data=00000064 mask=1111
+          1659606000 STORE addr=00400010 data=00000008 mask=1111
+          1676983000 STORE addr=00400010 data=00000000 mask=1111
+          1747649000 ns  UART 0x64 'd'
+          1798538000 STORE addr=00400008 data=00000020 mask=1111
+          1815915000 STORE addr=00400010 data=00000008 mask=1111
+          1833293000 STORE addr=00400010 data=00000000 mask=1111
+          1904225000 ns  UART 0x20 ' '
+          1954847000 STORE addr=00400008 data=00000066 mask=1111
+          1972225000 STORE addr=00400010 data=00000008 mask=1111
+          1989602000 STORE addr=00400010 data=00000000 mask=1111
+          2060224000 ns  UART 0x66 'f'
+          2111157000 STORE addr=00400008 data=00000072 mask=1111
+          2216800000 ns  UART 0x72 'r'
+          2372798000 ns  UART 0x6f 'o'
+          2529375000 ns  UART 0x6d 'm'
+          2685373000 ns  UART 0x20 ' '
+          2841949000 ns  UART 0x66 'f'
+          2999103000 ns  UART 0x65 'e'
+missed strobes: 0
+tb_fpga_femto.v:92: $finish called at 3000000000 (1ps)
