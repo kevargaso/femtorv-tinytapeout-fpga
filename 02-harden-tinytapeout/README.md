@@ -86,21 +86,13 @@ Este es el layout que salió del tapeout oficial (GitHub Actions, workflow `gds`
 
 El resumen de manufacturabilidad de la corrida local es este.
 
-manufacturability.rpt:
+Resumen de `manufacturability.rpt`:
 
-```
-* Antenna
-Failed 𐄂
-Pin violations: 26
-Net violations: 16
-Check the report directory of OpenROAD.CheckAntennas.
-
-* LVS
-Passed ✅
-
-* DRC
-Passed ✅
-```
+| Verificación | Resultado |
+|---|---|
+| Antena | falló: 26 pines y 16 redes |
+| LVS | pasó |
+| DRC | pasó |
 
 El DRC de Magic no encontró errores. Extracto de `harden_fix.log`:
 
@@ -131,15 +123,13 @@ antenna_summary.rpt:
 
 Por otro lado, el precheck oficial de TinyTapeout sobre el GDS fabricado pasó todas sus pruebas, incluidas las de KLayout que no corren en local (`precheck_oficial/results.md`):
 
-```
-| Magic DRC | ✅ |
-| KLayout FEOL | ✅ |
-| KLayout BEOL | ✅ |
-| KLayout offgrid | ✅ |
-...
-| Power pin check | ✅ |
-| urpm/nwell check | ✅ |
-```
+| Verificación | Resultado |
+|---|---|
+| Magic DRC | pasó |
+| KLayout FEOL, BEOL, offgrid, zero area | pasó |
+| Pin, boundary, power pin, layer y cell name check | pasó |
+| urpm/nwell check | pasó |
+| Analog pin check | pasó |
 
 ### 3.4 Análisis de tiempo (STA) por esquina
 

@@ -10,3 +10,4 @@ runs/
 a.out
 *.bak
 *.respaldo*
+fw_barrido.*
