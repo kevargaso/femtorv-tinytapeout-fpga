@@ -1,0 +1,54 @@
+[*]
+[*] Stack test (test_pila.S): OpenRAM sky130_sram_32x32 at 0x0002_0000, 22.5 MHz
+[*]
+[dumpfile] "tb_pila.vcd"
+[savefile] "tb_pila.gtkw"
+[timestart] 45000000
+[size] 1800 1000
+[pos] 0 0
+*-18.000000 53622000 53622000 114777000 123577000 132376000 307797000 316597000 325397000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 200
+[signals_width] 230
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@200
+-1. CPU
+@28
+tb_regfile.clk
+@22
+tb_regfile.PC[31:0]
+tb_regfile.state[5:0]
+@200
+-
+-2. Registros (banco OpenRAM)
+@22
+tb_regfile.sp[31:0]
+tb_regfile.ra[31:0]
+tb_regfile.t0[31:0]
+tb_regfile.t1[31:0]
+@200
+-
+-3. Bus hacia la pila (cs[4], 0x0002_xxxx)
+@28
+tb_regfile.cs_pila
+tb_regfile.csb0
+tb_regfile.web0
+@22
+tb_regfile.addr0[4:0]
+tb_regfile.din0[31:0]
+tb_regfile.dout0[31:0]
+@200
+-
+-4. Contenido de la pila
+@22
+tb_regfile.pila_31[31:0]
+tb_regfile.pila_30[31:0]
+tb_regfile.pila_29[31:0]
+tb_regfile.pila_28[31:0]
+@200
+-
+-5. UART
+@28
+tb_regfile.uart_tx
+[pattern_trace] 1
+[pattern_trace] 0
