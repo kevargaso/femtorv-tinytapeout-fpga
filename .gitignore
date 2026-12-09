@@ -1,0 +1,12 @@
+# Build outputs and local state
+outflow/
+work_*/
+runs/
+*.vcd
+*.vvp
+*.vpp
+*.elf
+*.o
+a.out
+*.bak
+*.respaldo*
