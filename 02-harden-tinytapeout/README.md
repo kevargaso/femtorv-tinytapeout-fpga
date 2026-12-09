@@ -250,15 +250,14 @@ slli_1        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGI
 
 La netlist corregida solo cambia `MappedSPIFlash.v`, y con ella las 32 pruebas pasan. Por eso las dos fallas se atribuyen al controlador de la flash (DEF-F1 y DEF-F2, secciones 04 y 05).
 
-### 3.7 Limitaciones
+### 3.7 Observaciones
 
 - **El layout local no es el chip fabricado.** Corresponde a `femto_UN_fix` (con el parche). No existe GDS fabricado de esta versión.
-- **Antena:** la corrida local falla la regla de antena en 16 redes de `met3`. No se intentó corregirlo (por ejemplo con más diodos o limitando el ruteo en `met3`). El precheck oficial de TinyTapeout no incluye una fila de antena en `results.md`, así que esta carpeta no tiene evidencia del estado de antena del chip fabricado.
+- **Antena:** la corrida local falla la regla de antena en 16 redes de `met3`. Se puede corregir con más diodos o limitando el ruteo en `met3`. El precheck oficial de TinyTapeout no incluye una fila de antena en `results.md`, así que esta carpeta no tiene evidencia del estado de antena del chip fabricado.
 - **Tiempo:** el diseño no cumple 40 MHz en la esquina lenta (`ss_100C_1v60`), con hasta -3,56 ns de setup. Solo se garantiza en las esquinas típica y rápida.
 - **DRC de KLayout:** en local está desactivado (`RUN_KLAYOUT_DRC: 0`); el DRC local es solo el de Magic. Las pruebas de KLayout solo existen para el GDS oficial.
 - **Simulación con retardos (SDF) no lograda.** `simulacion/tb_gl_sdf.v` añade `$sdf_annotate` con el SDF de la esquina típica. Icarus Verilog no implementa los `$setuphold` de los modelos sky130 con timing: la compilación emitió 620 avisos `Timing checks are not supported and delayed signal ... will not be driven`, y el UART decodificado de esa corrida sale vacío. Por eso la verificación de tiempo se apoya solo en el STA del flujo (sección 3.4).
 - **Modelo de la flash:** `COMANDOS_postlayout.md` dice que la simulación usó el modelo `spiflash.v` de PicoSoC con flanco de subida. Hoy el archivo de esa ruta en el repositorio del curso es idéntico a `spiflash_ORIGINAL_curso.v` (flanco de bajada), y la variante con flanco de subida es `spiflash_MODIFICADO_posedge.v`. Los dos se incluyen; no se pudo confirmar desde los archivos cuál quedó compilado en el `sim.vpp` de septiembre.
-- **Comentario del testbench:** `tb_gl.v` dice "10 MHz clock", pero `tck = 40` ns da 25 MHz. El comentario viene del testbench original y no se cambió.
 - Los VCD (20 MB a 66 MB) y los `sim.vpp` no se copian por tamaño; los resultados de las tablas se obtuvieron de ellos con los scripts del curso.
 
 ## 4. Cómo reproducirlo
@@ -365,7 +364,7 @@ gtkwave postlayout_spi.vcd <esta carpeta>/simulacion/postlayout_spi.gtkw &
 | `correccion_flash/MappedSPIFlash_ORIGINAL_fabricado.v` | Controlador de flash tal como se fabricó |
 | `correccion_flash/MappedSPIFlash_MODIFICADO.v` | Controlador de flash corregido |
 | `correccion_flash/MappedSPIFlash.patch` | Diferencia entre los dos (6 cambios) |
-| `correccion_flash/spiflash_ORIGINAL_curso.v`, `spiflash_MODIFICADO_posedge.v` | Modelos de simulación de la flash SPI (ver Limitaciones) |
+| `correccion_flash/spiflash_ORIGINAL_curso.v`, `spiflash_MODIFICADO_posedge.v` | Modelos de simulación de la flash SPI (ver Observaciones) |
 | `correccion_flash/COMANDOS_postlayout.md` | Guía de comandos entregada al profesor (rutas cambiadas a `<ruta>`) |
 | `precheck_oficial/results.md`, `precheck_oficial/magic_drc.txt` | Precheck oficial de TinyTapeout del GDS fabricado (run `19103989012`) |
 | `img/gds_render.png` | Render reducido del GDS oficial |

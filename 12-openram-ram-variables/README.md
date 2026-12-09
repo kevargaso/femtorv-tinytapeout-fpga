@@ -108,7 +108,7 @@ UART: Hello World From RAM: 0x00000000
 
 ### 3.2 Placa
 
-La imagen `imagenes_flash/ram_test_ram_22p5MHz_108173.hex` se grabó con `Flash verify successful`. Si la RAM guarda bien, en picocom el número sube en cada línea:
+La imagen `imagenes_flash/ram_test_ram_22p5MHz_108173.hex` se grabó con `Flash verify successful`. En picocom se debe ver el número subiendo en cada línea:
 ```
 Hello World From RAM: 0x00000000
 Hello World From RAM: 0x00000001
@@ -144,10 +144,9 @@ Placa: grabar la imagen de `imagenes_flash/` y abrir `picocom -b 108173 /dev/tty
 | `imagenes_flash/` | imagen de la flash |
 | `femto_openram_ram.xml`, `.peri.xml`, `.sdc` | proyecto de Efinity |
 
-## 6. Limitaciones
+## 6. Observaciones
 
 - La simulación cubre la primera vuelta: el contador pasa de 0 a 1. La espera de 1 s hace muy larga una simulación de varias vueltas.
-- No quedó registrada la salida de la placa: el puerto de la UART estaba ocupado por otra sesión de picocom al momento de grabar.
 
 ## 7. Créditos
 

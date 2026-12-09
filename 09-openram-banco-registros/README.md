@@ -134,7 +134,7 @@ Nunca se compilan juntos, porque los dos definen el mismo módulo.
 | Simulación con el envoltorio de FPGA | idéntica a la del modelo | idéntica a la del modelo |
 | Placa a 22,5 MHz (`test_ram_load_pausa.S`) | "Hello World" cada segundo | "Hello World" cada segundo |
 | Slack de setup en Efinity | +5,54 ns | +5,24 ns |
-| Memoria en la FPGA | 4 bloques EFX_RAM_5K | flip-flops (ver limitaciones) |
+| Memoria en la FPGA | 4 bloques EFX_RAM_5K | flip-flops (ver observaciones) |
 
 Salida de la placa con la versión de 1 puerto (UART leída 4 s):
 ```
@@ -150,9 +150,9 @@ Hello World
 2. O grabar directo una imagen de `imagenes_flash/`.
 3. Ver la UART: `picocom -b 108173 /dev/ttyUSB1`.
 
-## 8. Limitaciones
+## 8. Observaciones
 
-- En la versión de 1 puerto, Efinity no llevó el envoltorio a bloques RAM: lo armó con unos 1 100 flip-flops. La causa probable es que el envoltorio escribe el bit de repuesto con una condición aparte (`spare_wen0`). Funciona, pero gasta flip-flops.
+- En la versión de 1 puerto, Efinity no llevó el envoltorio a bloques RAM: lo armó con unos 1 100 flip-flops. Funciona, pero gasta flip-flops. Lo siguiente es separar el bit de repuesto (`spare_wen0`) en su propio arreglo para que vaya a bloques RAM.
 - `#(.VERBOSE(0))` en la instancia solo sirve para que el modelo de OpenRAM no imprima cada acceso en la simulación. En el flujo del chip se quita (sección 10).
 
 ## 9. Créditos

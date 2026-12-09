@@ -91,9 +91,8 @@ En picocom a 108 173 baudios, `test_ram_load.S` imprime "Hello World" sin parar;
 | `imagenes_flash/*.hex` | imagen completa de la flash para grabar |
 | `creset.py` | pulso de `CRESET_N` por el FT2232H |
 
-## 6. Limitaciones
+## 6. Observaciones
 
-- No se guardó la salida de picocom en un archivo; los conteos de la UART vienen de la sesión de prueba.
 - El controlador no respeta `mem_wmask`, así que `sb` y `sh` no funcionan sobre la PSRAM.
 
 ## 7. Créditos

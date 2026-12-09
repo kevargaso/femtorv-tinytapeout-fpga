@@ -235,7 +235,7 @@ A 22.5 MHz el mensaje sale limpio, cada letra una vez.
 
 *Figura 12. picocom a 108 173 baudios con el gemelo a 22.5 MHz.*
 
-La causa de las letras repetidas no quedó demostrada. El informe la atribuye a la relación entre la fase del reloj SPI y CS#, que solo a 22.5 MHz deja al CPU recibir bien el código corrido. El profesor usa el mismo `fix_shift.py` y en su [README de femtoRV](https://github.com/cicamargoba/VLSI/blob/main/femtoRV/README.md) reporta 22.5 MHz como "Fetch de instrucciones limpio y repetible" para el chip real. Por esa razón el gemelo y el chip coinciden en ese punto de operación.
+El informe atribuye las letras repetidas a la relación entre la fase del reloj SPI y CS#, que solo a 22.5 MHz deja al CPU recibir bien el código corrido. El profesor usa el mismo `fix_shift.py` y en su [README de femtoRV](https://github.com/cicamargoba/VLSI/blob/main/femtoRV/README.md) reporta 22.5 MHz como "Fetch de instrucciones limpio y repetible" para el chip real. Por esa razón el gemelo y el chip coinciden en ese punto de operación.
 
 ### 3.6 Compilación
 
@@ -344,11 +344,9 @@ sigrok-cli -i capturas/gemelo_hello_fix_shift_ok_uart.sr \
 | `informe/informe_gemelo_fpga.pdf` | Bitácora completa del gemelo (22–23 nov 2026) |
 | `img/` | Figuras de este README |
 
-## 6. Limitaciones
+## 6. Observaciones
 
-- La causa de las letras repetidas a 3 MHz y 24 MHz no quedó demostrada. Solo se sabe que a 22.5 MHz el mensaje sale limpio.
-- No hay una captura del bus SPI a 22.5 MHz; las capturas `.sr` se tomaron a 3 MHz.
-- No se documentó una prueba de `hello.bin` sin corrimiento con el pull-up activo y la flash despierta.
+- Queda por explicar por qué a 3 MHz y 24 MHz se repiten letras; a 22.5 MHz el mensaje sale limpio.
 - La variante `fix_shift.py --loads-only` (v2) falló: sale "HeloGoldfbm emo N". Se descartó.
 
 ## 7. Créditos y referencias

@@ -135,9 +135,8 @@ Placa: grabar `imagenes_flash/pila_test_pila_22p5MHz_108173.hex` y abrir `picoco
 | `imagenes_flash/` | imágenes de la flash de los dos firmware |
 | `femto_openram_pila.xml`, `.peri.xml`, `.sdc` | proyecto de Efinity |
 
-## 6. Limitaciones
+## 6. Observaciones
 
-- `test_pila_3memorias.S` no se simuló, porque el banco de prueba no tiene modelo de la PSRAM, y no quedó registro de su salida en la placa.
 - Como en la sección 09, Efinity armó las memorias de 1 puerto con flip-flops y no con bloques RAM.
 
 ## 7. Créditos

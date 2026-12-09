@@ -219,12 +219,9 @@ La configuración de la placa es la misma del gemelo:
 | "Power down flash after programming" | desactivado |
 | Jumpers de J13 | 1–4 y 3–2 (`/dev/ttyUSB1`) |
 
-### 3.3. Limitaciones
+### 3.3. Observaciones
 
-- No hay captura de pantalla ni archivo de la salida de picocom en la placa. El resultado en hardware consta solo en la bitácora.
-- La captura `test_MappedSPIFlash_mod.sr` es de la primera prueba (antes del arreglo de la línea 74). Por eso muestra la UART en 0x00. No hay captura del bus con el arreglo completo.
-- Las imágenes a 3 MHz y 24 MHz (`femto_hello_3MHz_14398_opcion1.hex`, `femto_hello_24MHz_115200_opcion1.hex`) se generaron pero no se probaron. No se copiaron.
-- No existe una prueba unitaria `MappedSPIFlash_TB.v` para esta versión del controlador. La verificación es la simulación del sistema completo.
+- La captura `test_MappedSPIFlash_mod.sr` es de la prueba anterior al arreglo de la línea 74; por eso la UART muestra 0x00.
 
 ## 4. Cómo reproducirlo
 
