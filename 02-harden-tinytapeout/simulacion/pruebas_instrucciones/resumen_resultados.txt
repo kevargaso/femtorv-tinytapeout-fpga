@@ -1,0 +1,32 @@
+add           CHIP: OK                                                   CORREGIDO: OK
+auipc         CHIP: OK                                                   CORREGIDO: OK
+beq_notaken   CHIP: OK                                                   CORREGIDO: OK
+bne_taken     CHIP: OK                                                   CORREGIDO: OK
+jal           CHIP: OK                                                   CORREGIDO: OK
+jalr          CHIP: OK                                                   CORREGIDO: OK
+lbu_flash     CHIP: FALLA: LOAD @0x64 (recibe 000000C8, era CAFEBABE)    CORREGIDO: OK
+lh_flash      CHIP: FALLA: LOAD @0x64 (recibe 000000C8, era CAFEBABE)    CORREGIDO: OK
+lui           CHIP: OK                                                   CORREGIDO: OK
+lw_flash      CHIP: FALLA: LOAD @0x64 (recibe 000000C8, era CAFEBABE)    CORREGIDO: OK
+lw_ram        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGIDO: OK
+lw_ram_x2     CHIP: FALLA: fetch @0x48 (recibe 00000090, era 000EA383)   CORREGIDO: OK
+lw_uart       CHIP: OK                                                   CORREGIDO: OK
+lw_uart_x3    CHIP: OK                                                   CORREGIDO: OK
+nop           CHIP: OK                                                   CORREGIDO: OK
+sll_reg3      CHIP: OK                                                   CORREGIDO: OK
+slli_1        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGIDO: OK
+slli_2        CHIP: OK                                                   CORREGIDO: OK
+slli_2_mas_1  CHIP: FALLA: fetch @0x4C (recibe 00000098, era 00000013)   CORREGIDO: OK
+slli_2_mas_2  CHIP: OK                                                   CORREGIDO: OK
+slli_3        CHIP: OK                                                   CORREGIDO: OK
+slli_4        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGIDO: OK
+slli_5        CHIP: OK                                                   CORREGIDO: OK
+slli_5_mas_5  CHIP: OK                                                   CORREGIDO: OK
+slli_6        CHIP: OK                                                   CORREGIDO: OK
+slt           CHIP: OK                                                   CORREGIDO: OK
+srai_2        CHIP: OK                                                   CORREGIDO: OK
+srli_1        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGIDO: OK
+sub           CHIP: OK                                                   CORREGIDO: OK
+sw_ram        CHIP: OK                                                   CORREGIDO: OK
+sw_uart       CHIP: OK                                                   CORREGIDO: OK
+xor           CHIP: OK                                                   CORREGIDO: OK

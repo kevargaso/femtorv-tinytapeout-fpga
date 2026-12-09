@@ -224,7 +224,33 @@ MappedSPIFlash.patch:
 +            rcv_data     <= {rcv_data[30:0],MISO}; // ultimo bit
 ```
 
-### 3.6 Limitaciones
+### 3.6 Pruebas de instrucciones aisladas
+
+Para saber qué instrucciones fallan en el chip fabricado, se escribieron 32 programas cortos, uno por instrucción o caso (`simulacion/pruebas_instrucciones/*.S`). Cada uno marca con etiquetas el inicio y el fin de la zona de prueba (`*.marcas`). Luego se corrió cada programa en la netlist del chip fabricado y en la de la versión corregida (`tb_short.v`). Finalmente, `analizar_tx.py` revisa en el VCD cada palabra que el núcleo recibe por el bus, y `resumen.py` arma la tabla.
+
+Resultado (`simulacion/pruebas_instrucciones/resumen_resultados.txt`):
+
+| Grupo | Chip fabricado | Corregido |
+|---|---|---|
+| Aritméticas y lógicas: `add`, `sub`, `xor`, `slt`, `lui`, `auipc`, `srai_2`, `sll_reg3` | correctas | correctas |
+| Saltos: `jal`, `jalr`, `beq_notaken`, `bne_taken` | correctas | correctas |
+| UART y RAM por escritura: `lw_uart`, `lw_uart_x3`, `sw_uart`, `sw_ram` | correctas | correctas |
+| Cargas desde la flash: `lw_flash`, `lh_flash`, `lbu_flash` | fallan | correctas |
+| Carga desde la RAM: `lw_ram`, `lw_ram_x2` | fallan | correctas |
+| Corrimientos: `slli_1`, `slli_2_mas_1`, `slli_4`, `srli_1` | fallan | correctas |
+
+Las fallas del chip son de dos tipos:
+```
+lw_flash      CHIP: FALLA: LOAD @0x64 (recibe 000000C8, era CAFEBABE)    CORREGIDO: OK
+lw_ram        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGIDO: OK
+slli_1        CHIP: FALLA: fetch @0x48 (recibe 00000090, era 00000013)   CORREGIDO: OK
+```
+- **LOAD:** la carga desde la flash recibe `0x000000C8` en vez del dato (`0xCAFEBABE`).
+- **fetch:** la lectura de la instrucción en `0x48` recibe `0x00000090` (la dirección `0x48` corrida un bit) en vez de la instrucción (`0x00000013`, un `nop`).
+
+La netlist corregida solo cambia `MappedSPIFlash.v`, y con ella las 32 pruebas pasan. Por eso las dos fallas se atribuyen al controlador de la flash (DEF-F1 y DEF-F2, secciones 04 y 05).
+
+### 3.7 Limitaciones
 
 - **El layout local no es el chip fabricado.** Corresponde a `femto_UN_fix` (con el parche). No existe GDS fabricado de esta versión.
 - **Antena:** la corrida local falla la regla de antena en 16 redes de `met3`. No se intentó corregirlo (por ejemplo con más diodos o limitando el ruteo en `met3`). El precheck oficial de TinyTapeout no incluye una fila de antena en `results.md`, así que esta carpeta no tiene evidencia del estado de antena del chip fabricado.
@@ -332,6 +358,8 @@ gtkwave postlayout_spi.vcd <esta carpeta>/simulacion/postlayout_spi.gtkw &
 | `simulacion/tb_rtl.v` | Testbench para simulación RTL |
 | `simulacion/tb_gl.v` | Testbench para simulación de compuertas (con `VPWR`/`VGND`) |
 | `simulacion/tb_gl_sdf.v` | Igual a `tb_gl.v` más `$sdf_annotate` (ruta del SDF cambiada a relativa) |
+| `simulacion/tb_gl_senales_fabricado.v`, `simulacion/tb_gl_senales_fix.v` | Testbenches de compuertas con señales internas del bus para GTKWave |
+| `simulacion/pruebas_instrucciones/` | 32 programas de prueba por instrucción, `tb_short.v`, `analizar_tx.py`, `resumen.py` y `resumen_resultados.txt` |
 | `simulacion/firmware_flash.hex` | Firmware Hello World usado en todas las simulaciones |
 | `simulacion/postlayout_spi.gtkw`, `simulacion/divisor.gtkw` | Vistas de GTKWave (bus SPI y divisor de reloj de `MappedSPIFlash`) |
 | `correccion_flash/MappedSPIFlash_ORIGINAL_fabricado.v` | Controlador de flash tal como se fabricó |
