@@ -1,0 +1,38 @@
+[*]
+[*] Post-layout tt_um_femto: bus SPI flash + decodificacion (flash muestrea en flanco de subida)
+[*]
+[timestart] 0
+[size] 1700 700
+[pos] -1 -1
+*-16.000000 300000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tt_um_femto_TB.
+[sst_width] 230
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 200
+@28
+tt_um_femto_TB.CLK
+tt_um_femto_TB.RESET
+@29
+tt_um_femto_TB.spi_clk
+@28
+tt_um_femto_TB.spi_cs
+tt_um_femto_TB.spi_mosi
+tt_um_femto_TB.spi_miso
+tt_um_femto_TB.TXD
+tt_um_femto_TB.LEDS
+@200
+-
+-SPI DECODIFICADO (como el analizador, muestreo en flanco de subida)
+@24
+spi_decode.npulso[6:0]
+@28
+spi_decode.mosi_bit
+@22
+spi_decode.mosi_byte[7:0]
+spi_decode.miso_byte[7:0]
+spi_decode.cmd[7:0]
+spi_decode.addr[23:0]
+spi_decode.dato[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

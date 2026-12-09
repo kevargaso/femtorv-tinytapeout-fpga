@@ -1,0 +1,54 @@
+[*]
+[*] Divisor de reloj del MappedSPIFlash (RTL con las fuentes del tapeout)
+[*]
+[timestart] 0
+[size] 1700 700
+[pos] -1 -1
+*-15.000000 1400000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tt_um_femto_TB.
+[treeopen] tt_um_femto_TB.uut.
+[treeopen] tt_um_femto_TB.uut.femto0.
+[treeopen] tt_um_femto_TB.uut.femto0.mapped_spi_flash.
+[sst_width] 260
+[signals_width] 330
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@28
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.clk
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.reset
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.rstrb
+@24
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.state[2:0]
+@200
+-CPU
+@22
+tt_um_femto_TB.uut.femto0.CPU.PC[23:0]
+tt_um_femto_TB.uut.femto0.CPU.instr[31:2]
+@24
+tt_um_femto_TB.uut.femto0.CPU.state[3:0]
+@200
+-DIVISOR
+@24
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.div_counter[5:0]
+@28
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.clk_div
+@200
+-BUS SPI
+@28
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.CS_N
+@29
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.CLK
+@28
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.MOSI
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.MISO
+@200
+-CONTADORES Y DATOS
+@24
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.snd_bitcount[5:0]
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.rcv_bitcount[5:0]
+@22
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.cmd_addr[31:0]
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.rcv_data[31:0]
+tt_um_femto_TB.uut.femto0.mapped_spi_flash.rdata[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

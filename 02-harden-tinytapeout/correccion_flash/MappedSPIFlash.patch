@@ -1,0 +1,43 @@
+--- femto_UN/src/MappedSPIFlash.v	2026-09-23 10:52:43.842465842 -0500
++++ femto_UN_fix/src/MappedSPIFlash.v	2026-09-23 10:53:41.099133873 -0500
+@@ -33,9 +33,9 @@
+    reg [5:0]  div_counter;
+ 
+ always @(negedge clk) begin
+-    if (!reset) begin
++    if (!reset | CS_N) begin // divisor quieto sin transaccion
+       clk_div     <= 0;
+-      div_counter <= 0;
++      div_counter <= divisor; // fase fija: 1er flanco de SCK sube
+     end
+     else begin
+       if (div_counter >= divisor) begin
+@@ -50,7 +50,7 @@
+ end
+ 
+ always @(negedge clk) begin
+-    if (!reset) begin
++    if (!reset | CS_N) begin // SCK=0 sin transaccion
+       CLK    <= 0;
+     end
+     else begin
+@@ -65,7 +65,7 @@
+ 
+ always @(negedge clk) begin
+     if (!reset) begin
+-      state    <= START;
++      state    <= WAIT_STRB; // no perder el 1er rstrb del CPU
+       rbusy    <= 1'b0;
+       rcv_data <= 0;
+       CS_N     <= 1; 
+@@ -110,8 +110,9 @@
+ 
+       RECEIVE: begin
+         if(clk_div) begin
+-          if(rcv_bitcount == 0) begin
++          if(rcv_bitcount == 1) begin // 64 pulsos
+             state         <= START;
++            rcv_data     <= {rcv_data[30:0],MISO}; // ultimo bit
+           end
+           else begin
+             rcv_bitcount <= rcv_bitcount - 6'd1;
