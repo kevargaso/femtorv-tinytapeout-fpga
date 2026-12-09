@@ -1,0 +1,26 @@
+== Recursos (gemelo.place.rpt)
+14:Inputs: 5 / 224 (2.23%)
+15:Outputs: 12 / 501 (2.40%)
+17:Logic Elements: 4051 / 19728 (20.53%)
+18:	LE: LUTs/Adders: 2997 / 19728 (15.19%)
+20:Memory Blocks: 0 / 204 (0.00%)
+21:Multipliers: 0 / 36 (0.00%)
+
+== Tiempos (gemelo.timing.rpt)
+Maximum possible analyzed clocks frequency
+ Clock Name  Period (ns)  Frequency (MHz)     Edge
+    clk         34.321        29.137         (R-F)
+
+Geomean max period: 34.321
+21:   2. Clock Relationship Summary
+22-   3. Path Details for Max Critical Paths
+23-   4. Path Details for Min Critical Paths
+24----------- Table of Contents (end) ------------
+25-
+--
+40:---------- 2. Clock Relationship Summary (begin) ----------
+41-
+42:Setup (Max) Clock Relationship
+43-  Launch Clock    Capture Clock   Constraint (ns)     Slack (ns)          Edge
+44-      clk              clk             41.739           23.209           (R-R)
+45-      clk              clk             20.869            3.709           (R-F)

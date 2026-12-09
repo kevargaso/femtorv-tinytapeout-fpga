@@ -1,0 +1,19 @@
+== Recursos (gemelo.place.rpt, compilacion 2026-11-23 08:45, clk = 22.5 MHz)
+14:Inputs: 5 / 224 (2.23%)
+15:Outputs: 13 / 501 (2.59%)
+17:Logic Elements: 3949 / 19728 (20.02%)
+18:	LE: LUTs/Adders: 2894 / 19728 (14.67%)
+20:Memory Blocks: 0 / 204 (0.00%)
+21:Multipliers: 0 / 36 (0.00%)
+
+== Tiempos (gemelo.timing.rpt, misma compilacion)
+Maximum possible analyzed clocks frequency
+ Clock Name  Period (ns)  Frequency (MHz)     Edge
+    clk         37.276        26.827         (F-R)
+
+Geomean max period: 37.276
+Setup (Max) Clock Relationship
+  Launch Clock    Capture Clock   Constraint (ns)     Slack (ns)          Edge
+      clk              clk             44.444           22.815           (R-R)
+      clk              clk             22.222            3.682           (R-F)
+      clk              clk             22.222            3.584           (F-R)
