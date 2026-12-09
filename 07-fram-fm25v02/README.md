@@ -2,7 +2,7 @@
 
 **Objetivo.** Reemplazar la PSRAM U5 por una F-RAM FM25V02, la memoria que se usa en el curso, y manejarla con el controlador de María Paula.
 
-**Resultado (2026-11-23 a 2026-12-01).** El chip no respondió. Las tramas SPI salen bien de la FPGA y llegan a las patas del chip, pero la salida de datos SO (pata 2) nunca se mueve. Por esa razón se volvió a la PSRAM (sección 06).
+**Resultado (2026-11-23 a 2026-12-01).** El chip no respondió: se dañó por descarga electrostática. Las tramas SPI salen bien de la FPGA y llegan a las patas del chip, pero la salida de datos SO (pata 2) nunca se mueve. Por esa razón se volvió a la PSRAM (sección 06).
 
 ## 1. Contexto
 
@@ -59,7 +59,7 @@ Antes del pull-down, en `test_mappedspiram_maria_paula.sr` y `test_mariapaula_ma
 
 ## 4. Conclusión
 
-Todo lo que depende de la FPGA y del controlador quedó comprobado: comandos, direcciones, `WREN`, `HOLD#` y `WP#`. La falla está en el chip o en su soldadura. El paso pendiente es probar con otra FM25V02.
+Todo lo que depende de la FPGA y del controlador quedó comprobado: comandos, direcciones, `WREN`, `HOLD#` y `WP#`. La falla es del chip: la FM25V02 se dañó por descarga electrostática. Por esa razón se volvió a la PSRAM.
 
 ## 5. Archivos de esta carpeta
 

@@ -14,7 +14,7 @@ El hilo del curso es el SoC (System on Chip) **FemtoRV**, un procesador RISC-V p
 | [04](04-gemelo-silicio/) | 2026-11-22 y 23 | Gemelo del chip en la FPGA | Reproduce los defectos DEF-F1 y DEF-F2; con `fix_shift` imprime "Hello World" a 22,5 MHz |
 | [05](05-mappedspiflash-arreglado/) | 2026-11-23 | Controlador `MappedSPIFlash` arreglado | La placa corre `hello.bin` sin `fix_shift` |
 | [06](06-psram/) | 2026-12-01 | PSRAM con el `MappedSPIRAM` de Nicolás Hinestroza | 3 escrituras y 368 lecturas correctas en el analizador lógico |
-| [07](07-fram-fm25v02/) | 2026-11-23 a 12-01 | F-RAM FM25V02 en lugar de la PSRAM | El chip no respondió; las tramas sí salen bien |
+| [07](07-fram-fm25v02/) | 2026-11-23 a 12-01 | F-RAM FM25V02 en lugar de la PSRAM | El chip no respondió (dañado por estática); las tramas sí salen bien |
 | [08](08-spi-unificado/) | 2026-12-01 y 02 | Controlador SPI unificado de Villa (flash y PSRAM en un bus) | Funciona de 3 a 30 MHz |
 | [09](09-openram-banco-registros/) | 2026-12-02 | Banco de registros con OpenRAM (2 puertos y 1 puerto) | "Hello World" en la placa con las dos versiones |
 | [10](10-openram-openlane-4x2/) | 2026-12-02 | ¿Cabe con OpenRAM en un tile 4x2? | Con 2 puertos no; con 1 puerto casi (falta conectar la alimentación de la memoria) |
