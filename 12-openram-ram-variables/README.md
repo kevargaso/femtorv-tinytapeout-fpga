@@ -2,7 +2,7 @@
 
 **Objetivo.** Agregar una segunda memoria OpenRAM de 32 × 32 al SoC, esta vez como memoria de datos con nombre: las variables del programa.
 
-**Resultado (2026-12-02).** En simulación, el firmware guarda un contador en `0x0003_0000`, lo lee, lo imprime y lo incrementa. En la placa, la imagen se compiló, se grabó y la flash se verificó.
+**Resultado (2026-12-02).** En simulación, el firmware guarda un contador en `0x0003_0000`, lo lee, lo imprime y lo incrementa. En la placa, a 22,5 MHz, el contador sube en cada línea, una vez por segundo.
 
 ## 1. Contexto
 
@@ -108,7 +108,7 @@ UART: Hello World From RAM: 0x00000000
 
 ### 3.2 Placa
 
-La imagen `imagenes_flash/ram_test_ram_22p5MHz_108173.hex` se grabó con `Flash verify successful`. En picocom se debe ver el número subiendo en cada línea:
+La imagen `imagenes_flash/ram_test_ram_22p5MHz_108173.hex` se grabó con `Flash verify successful`. En picocom, el contador sube en cada línea:
 ```
 Hello World From RAM: 0x00000000
 Hello World From RAM: 0x00000001

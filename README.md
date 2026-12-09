@@ -19,7 +19,7 @@ El hilo del curso es el SoC (System on Chip) **FemtoRV**, un procesador RISC-V p
 | [09](09-openram-banco-registros/) | 2026-12-02 | Banco de registros con OpenRAM (2 puertos y 1 puerto) | "Hello World" en la placa con las dos versiones |
 | [10](10-openram-openlane-4x2/) | 2026-12-02 | ¿Cabe con OpenRAM en un tile 4x2? | Con 2 puertos no; con 1 puerto casi (falta conectar la alimentación de la memoria) |
 | [11](11-openram-pila/) | 2026-12-02 | Pila de 32 × 32 con OpenRAM en `0x0002_xxxx` | "Hello World From Stack" en la placa |
-| [12](12-openram-ram-variables/) | 2026-12-02 | RAM de variables con OpenRAM en `0x0003_xxxx` | Contador en RAM correcto en simulación |
+| [12](12-openram-ram-variables/) | 2026-12-02 | RAM de variables con OpenRAM en `0x0003_xxxx` | El contador en RAM sube en simulación y en la placa |
 
 Cada carpeta tiene su propio `README.md` con el contexto, los pasos, la evidencia (registros, capturas del analizador lógico, imágenes) y los comandos para reproducirlo.
 
