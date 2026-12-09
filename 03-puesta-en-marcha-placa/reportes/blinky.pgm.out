@@ -1,0 +1,21 @@
+INFO     : Efinix FPGA Bitstream Generator.
+INFO     : Version: 2024.2.294.4.15 
+INFO     : Copyright (C) 2013 - 2024 Efinix, Inc. All rights reserved.
+INFO     : Compiled: Mar 20 2025.
+INFO     : Using source file "<fpga_blinky>/work_pnr/blinky.lbf"
+INFO     : Generating HEX programming file for device "T20Q144", family "Trion"
+INFO     : Using periphery source file "<fpga_blinky>/outflow/blinky.lpf"
+INFO     : Generating bit file: "<fpga_blinky>/outflow/blinky.bit"
+INFO     : HEX Generation Options Summary:
+INFO     : 	Listing options specified to bitstream generation:
+INFO     : 	spi_low_power_mode                       = on
+INFO     : 	oscillator_clock_divider                 = DIV8
+INFO     : 	io_weak_pullup                           = on
+INFO     : 	enable_remote_update                     = off
+INFO     : 	release_tri_then_reset                   = on
+INFO     : Finished generating "<fpga_blinky>/outflow/blinky.hex"
+INFO     : Efinix Bitstream Generator took 1.11683 seconds.
+INFO     : 	Efinix Bitstream Generator took 1.06 seconds (approximately) in total CPU time.
+INFO     : Efinix Bitstream Generator virtual memory usage: begin = 35.148 MB, end = 92.412 MB, delta = 57.264 MB
+INFO     : Efinix Bitstream Generator resident set memory usage: begin = 15.184 MB, end = 74.904 MB, delta = 59.72 MB
+INFO     : 	Efinix Bitstream Generator peak resident set memory usage = 442.72 MB

@@ -1,0 +1,2 @@
+PASS
+blinky_tb.v:45: $finish called at 676000 (1ps)

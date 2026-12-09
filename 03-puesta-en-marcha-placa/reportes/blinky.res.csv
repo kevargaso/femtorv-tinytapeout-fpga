@@ -1,0 +1,8 @@
+sep=\t
+Module Resource Usage Distribution Estimates
+Generated at: Oct 07, 2026 14:19:20
+
+Note: some resources maybe grouped under different hierarchy due to optimization and LUT mapping
+
+Module	         FFs	        ADDs	        LUTs	      RAMs	 DSP/MULTs
+blinky:blinky  	     27(27)	     25(25)	     23(23)	     0(0)	     0(0)	
